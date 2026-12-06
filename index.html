@@ -355,6 +355,51 @@ tbody tr:nth-child(3) td{color:#cd7f32;font-weight:700;}
   .vc-side .points{font-size:32px;}
   .stats-grid{grid-template-columns:1fr;}
 }
+
+/* ===== Resultado final 2026 + próxima corrida 2027 ===== */
+.final2026{max-width:1100px;margin:0 auto;padding:8px 24px 48px;}
+.f26-head{text-align:center;margin-bottom:26px;}
+.f26-eyebrow{font-family:'Orbitron',monospace;font-size:11px;letter-spacing:2px;color:var(--f1-gold);}
+.f26-head h2{font-family:'Orbitron',monospace;font-size:28px;font-weight:900;margin:10px 0 6px;}
+.f26-head p{color:#999;font-size:14px;}
+.f26-head strong{color:#fff;}
+.f26-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;}
+.f26-col{background:var(--f1-dark);border:1px solid var(--f1-gray);border-radius:16px;padding:22px;}
+.f26-col-title{font-family:'Orbitron',monospace;font-size:14px;font-weight:700;letter-spacing:2px;border-left:4px solid var(--f1-red);padding-left:10px;margin-bottom:18px;}
+.f26-podio{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:10px;align-items:end;margin-bottom:18px;}
+.f26-card{position:relative;background:#1A1A24;border:1px solid var(--f1-gray);border-radius:12px;overflow:hidden;text-align:center;}
+.f26-card.pos-1{border-color:rgba(255,215,0,.45);box-shadow:0 0 24px rgba(255,215,0,.12);}
+.f26-photo{position:relative;height:130px;display:flex;align-items:center;justify-content:center;background:linear-gradient(170deg,var(--c) 0%,#15151E 88%);}
+.f26-card.pos-1 .f26-photo{height:170px;}
+.f26-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;}
+.f26-code{font-family:'Orbitron',monospace;font-size:26px;font-weight:900;color:rgba(255,255,255,.92);letter-spacing:1px;}
+.f26-code.t{font-size:18px;}
+.f26-pos{position:absolute;top:8px;left:8px;font-family:'Orbitron',monospace;font-weight:900;font-size:16px;padding:2px 8px;border-radius:6px;background:var(--f1-red);color:#fff;}
+.f26-pos.gold{background:var(--f1-gold);color:#15151E;}
+.f26-pos.silver{background:var(--f1-silver);color:#15151E;}
+.f26-pos.bronze{background:#CD7F32;color:#15151E;}
+.f26-info{padding:10px 8px 14px;}
+.f26-name{font-weight:700;font-size:14px;line-height:1.2;}
+.f26-team{font-size:11px;color:#999;margin-top:3px;}
+.f26-pts{font-family:'Orbitron',monospace;font-size:18px;font-weight:900;color:var(--f1-gold);margin-top:6px;}
+.f26-list{padding:0;margin:0;list-style:none;}
+.f26-row{display:grid;grid-template-columns:30px 4px 1fr auto;align-items:center;gap:10px;padding:9px 6px;border-bottom:1px solid rgba(255,255,255,.05);}
+.f26-rpos{font-family:'Orbitron',monospace;font-size:13px;color:#777;font-weight:700;}
+.f26-bar{width:4px;height:28px;border-radius:2px;}
+.f26-rname{font-weight:600;font-size:14px;}
+.f26-rteam{font-size:11px;color:#888;margin-top:1px;}
+.f26-rpts{font-family:'Orbitron',monospace;font-weight:700;color:#fff;font-size:14px;}
+.f26-note{margin-top:18px;font-size:12px;color:#777;line-height:1.5;text-align:center;}
+.f26-wnote{font-size:12px;color:#777;text-align:center;padding:12px;}
+@media(max-width:820px){ .f26-grid{grid-template-columns:1fr;} }
+@media(max-width:520px){
+  .final2026{padding:8px 14px 40px;}
+  .f26-col{padding:16px;}
+  .f26-podio{gap:6px;}
+  .f26-photo{height:100px;} .f26-card.pos-1 .f26-photo{height:120px;}
+  .f26-code{font-size:18px;} .f26-code.t{font-size:13px;}
+  .f26-name{font-size:12px;} .f26-pts{font-size:15px;}
+}
 </style>
 </head>
 <body>
@@ -372,7 +417,7 @@ tbody tr:nth-child(3) td{color:#cd7f32;font-weight:700;}
 </header>
 
 <section class="hero">
-  <div class="season-badge">🏁 DADOS OFICIAIS · TEMPORADA F1 2026</div>
+  <div class="season-badge">🏁 TEMPORADA 2026 ENCERRADA · RESULTADO FINAL</div>
   <h1>Compare os <span>Pilotos</span></h1>
   <p>Estatísticas detalhadas de qualquer piloto ou equipe da F1 2026, atualizadas automaticamente</p>
   <p id="heroStatus" style="font-size:12px;color:#666;margin-top:8px"></p>
@@ -393,8 +438,29 @@ tbody tr:nth-child(3) td{color:#cd7f32;font-weight:700;}
     </div>
     <div class="pc-sessions" id="pcSessions"></div>
     <div class="pc-weather-tire" id="pcWeatherTire"></div>
-    <div class="pc-note">Horários em Brasília (UTC-3) · Previsão do tempo via Open-Meteo · Recomendação de pneu é uma estimativa, não é dado oficial da Pirelli/FIA</div>
+    <div class="pc-note" id="pcNote">Horários em Brasília (UTC-3) · Previsão do tempo via Open-Meteo · Recomendação de pneu é uma estimativa, não é dado oficial da Pirelli/FIA</div>
   </div>
+</section>
+
+<section class="final2026" id="final2026">
+  <div class="f26-head">
+    <div class="f26-eyebrow">TEMPORADA 2026 ENCERRADA · ABU DHABI · 06/12/2026</div>
+    <h2>Resultado Final</h2>
+    <p>Campeão do mundo: <strong>Kimi Antonelli</strong> · Campeã de construtores: <strong>Mercedes</strong></p>
+  </div>
+  <div class="f26-grid">
+    <div class="f26-col">
+      <div class="f26-col-title">PILOTOS</div>
+      <div class="f26-podio" id="f26PodioPilotos"></div>
+      <ol class="f26-list" id="f26ListaPilotos"></ol>
+    </div>
+    <div class="f26-col">
+      <div class="f26-col-title">EQUIPES</div>
+      <div class="f26-podio" id="f26PodioEquipes"></div>
+      <ol class="f26-list" id="f26ListaEquipes"></ol>
+    </div>
+  </div>
+  <p class="f26-note">Classificação final publicada após o GP de Abu Dhabi. O 3º lugar dos construtores (McLaren, 486 pts, 1 ponto à frente da Red Bull) depende de uma decisão dos comissários sobre um lance de Norris; se houver punição, a Red Bull assume o 3º lugar.</p>
 </section>
 
 <section class="grid-largada-section" id="gridLargadaSection" style="display:none">
@@ -1298,7 +1364,7 @@ function loadNextRaceWidget(races){
     const now = new Date();
     const withDate = (list || []).map(r=>({r, dt:new Date(r.date+'T'+(r.time||'00:00:00Z'))}));
     const upcoming = withDate.filter(x=>x.dt >= now).sort((a,b)=>a.dt-b.dt);
-    if(!upcoming.length){ section.style.display='none'; return; }
+    if(!upcoming.length){ renderProximaCorrida2027(); return; }
     const {r: race, dt: raceDateTime} = upcoming[0];
 
     document.getElementById('pcRaceName').textContent = race.raceName;
@@ -1742,7 +1808,7 @@ function setHeaderOffline(hasCache){
 function renderBase(){
   populateSelects();
   renderTabela(abaAtual);
-  if(scheduleRaces.length) loadNextRaceWidget(scheduleRaces);
+  loadNextRaceWidget(scheduleRaces);
 }
 
 async function syncLiveData(force=false){
@@ -2232,11 +2298,136 @@ function renderHistoricoComparativo(){
   renderHistorico(d2.name, 'histContainerRight');
 }
 
+/* =========================================================================
+   Resultado final 2026 — classificação fechada após o GP de Abu Dhabi.
+   Dados fixos. Para mostrar a foto de um piloto: salve a imagem na pasta
+   fotos/ do repositório e adicione photo:'fotos/nome.jpg' ao piloto.
+   ========================================================================= */
+const FINAL_2026_PILOTOS = [
+  {pos:1, name:'Kimi Antonelli', code:'ANT', team:'Mercedes', pts:442, campeao:true},
+  {pos:2, name:'Max Verstappen', code:'VER', team:'Red Bull', pts:341},
+  {pos:3, name:'George Russell', code:'RUS', team:'Mercedes', pts:292},
+  {pos:4, name:'Lando Norris', code:'NOR', team:'McLaren', pts:286},
+  {pos:5, name:'Lewis Hamilton', code:'HAM', team:'Ferrari', pts:283},
+  {pos:6, name:'Charles Leclerc', code:'LEC', team:'Ferrari', pts:262},
+  {pos:7, name:'Oscar Piastri', code:'PIA', team:'McLaren', pts:200},
+  {pos:8, name:'Isack Hadjar', code:'HAD', team:'Red Bull', pts:130},
+  {pos:9, name:'Liam Lawson', code:'LAW', team:'Racing Bulls', pts:91},
+  {pos:10, name:'Pierre Gasly', code:'GAS', team:'Alpine', pts:54},
+  {pos:11, name:'Arvid Lindblad', code:'LIN', team:'Racing Bulls', pts:38},
+  {pos:12, name:'Franco Colapinto', code:'COL', team:'Alpine', pts:35},
+  {pos:13, name:'Oliver Bearman', code:'BEA', team:'Haas', pts:24},
+  {pos:14, name:'Gabriel Bortoleto', code:'BOR', team:'Audi', pts:15},
+  {pos:15, name:'Nico Hülkenberg', code:'HUL', team:'Audi', pts:14},
+  {pos:16, name:'Carlos Sainz', code:'SAI', team:'Williams', pts:11},
+  {pos:17, name:'Esteban Ocon', code:'OCO', team:'Haas', pts:7},
+  {pos:18, name:'Fernando Alonso', code:'ALO', team:'Aston Martin', pts:7},
+  {pos:19, name:'Alex Albon', code:'ALB', team:'Williams', pts:5},
+  {pos:20, name:'Yuki Tsunoda', code:'TSU', team:'Racing Bulls', pts:1},
+  {pos:21, name:'Ryo Hirakawa', code:'HIR', team:'Haas', pts:1},
+  {pos:22, name:'Lance Stroll', code:'STR', team:'Aston Martin', pts:0},
+  {pos:23, name:'Valtteri Bottas', code:'BOT', team:'Cadillac', pts:0},
+  {pos:24, name:'Sergio Pérez', code:'PER', team:'Cadillac', pts:0},
+  {pos:25, name:'Rafael Camara', code:'CAM', team:'Haas', pts:0}
+];
+
+const FINAL_2026_EQUIPES = [
+  {pos:1, name:'Mercedes', abbr:'MER', pts:734},
+  {pos:2, name:'Ferrari', abbr:'FER', pts:545},
+  {pos:3, name:'McLaren', abbr:'MCL', pts:486},
+  {pos:4, name:'Red Bull', abbr:'RBR', pts:485},
+  {pos:5, name:'Racing Bulls', abbr:'RB', pts:116},
+  {pos:6, name:'Alpine', abbr:'ALP', pts:89},
+  {pos:7, name:'Haas', abbr:'HAS', pts:32},
+  {pos:8, name:'Audi', abbr:'AUD', pts:29},
+  {pos:9, name:'Williams', abbr:'WIL', pts:16},
+  {pos:10, name:'Aston Martin', abbr:'AMR', pts:7},
+  {pos:11, name:'Cadillac', abbr:'CAD', pts:0}
+];
+
+const F26_MEDALHA = {1:'gold', 2:'silver', 3:'bronze'};
+
+// Pódio no formato 2º · 1º · 3º (o 1º fica no centro e um pouco mais alto)
+function f26Podio(lista, ehEquipe){
+  const top = lista.slice(0,3);
+  const ordem = [top[1], top[0], top[2]].filter(Boolean);
+  return ordem.map(d=>{
+    const cor = TEAM_COLORS[ehEquipe ? d.name : d.team] || '#555';
+    const topo = ehEquipe
+      ? `<span class="f26-code t">${d.abbr}</span>`
+      : (d.photo ? `<img src="${d.photo}" alt="${d.name}" loading="lazy">` : `<span class="f26-code">${d.code}</span>`);
+    const sub = ehEquipe
+      ? (d.pos===1 ? 'Campeã de construtores' : 'Construtores')
+      : (d.campeao ? `${d.team} · Campeão` : d.team);
+    return `<div class="f26-card pos-${d.pos}" style="--c:${cor}">
+      <div class="f26-photo">${topo}<span class="f26-pos ${F26_MEDALHA[d.pos]||''}">${d.pos}º</span></div>
+      <div class="f26-info"><div class="f26-name">${d.name}</div><div class="f26-team">${sub}</div><div class="f26-pts">${d.pts} pts</div></div>
+    </div>`;
+  }).join('');
+}
+
+function f26Lista(itens, ehEquipe){
+  return itens.map(d=>{
+    const cor = TEAM_COLORS[ehEquipe ? d.name : d.team] || '#555';
+    const sub = ehEquipe ? '' : `<div class="f26-rteam">${d.team}</div>`;
+    return `<li class="f26-row"><span class="f26-rpos">${d.pos}</span><span class="f26-bar" style="background:${cor}"></span><div><div class="f26-rname">${d.name}</div>${sub}</div><span class="f26-rpts">${d.pts}</span></li>`;
+  }).join('');
+}
+
+function renderFinal2026(){
+  const elP = document.getElementById('f26PodioPilotos');
+  if(!elP) return;
+  elP.innerHTML = f26Podio(FINAL_2026_PILOTOS, false);
+  document.getElementById('f26ListaPilotos').innerHTML = f26Lista(FINAL_2026_PILOTOS.slice(3), false);
+  document.getElementById('f26PodioEquipes').innerHTML = f26Podio(FINAL_2026_EQUIPES, true);
+  document.getElementById('f26ListaEquipes').innerHTML = f26Lista(FINAL_2026_EQUIPES.slice(3), true);
+}
+
+/* =========================================================================
+   Contagem regressiva para a 1ª corrida de 2027 (usada enquanto não houver
+   próxima corrida em 2026). Horário da corrida estimado: domingo 14/03/2027,
+   18h locais no Bahrein (UTC+3) = 15:00 UTC = 12:00 em Brasília.
+   ========================================================================= */
+const PROXIMA_CORRIDA_2027 = {
+  nome: 'GP do Bahrein 2027',
+  circuito: 'Bahrain International Circuit · Sakhir, Bahrein · 1ª etapa (com Sprint)',
+  inicio: '2027-03-14T15:00:00Z',
+  sessoes: [
+    {label:'Treino Livre 1 e Classificação Sprint', date:'Sexta · 12/03', time:'Horário a confirmar'},
+    {label:'Corrida Sprint e Classificação', date:'Sábado · 13/03', time:'Horário a confirmar'},
+    {label:'Corrida', date:'Domingo · 14/03', time:'18h locais · 12h (Brasília)*', race:true}
+  ]
+};
+
+function renderProximaCorrida2027(){
+  const section = document.getElementById('proximaCorridaSection');
+  if(!section) return;
+  const alvo = new Date(PROXIMA_CORRIDA_2027.inicio);
+  if(new Date() >= alvo){ section.style.display='none'; return; }
+
+  document.getElementById('pcRaceName').textContent = PROXIMA_CORRIDA_2027.nome;
+  document.getElementById('pcCircuit').textContent = PROXIMA_CORRIDA_2027.circuito;
+  document.getElementById('pcSessions').innerHTML = PROXIMA_CORRIDA_2027.sessoes.map(s=>`
+      <div class="session-card ${s.race?'race':''}">
+        <div class="s-label">${s.label}</div>
+        <div class="s-date">${s.date}</div>
+        <div class="s-time">${s.time}</div>
+      </div>`).join('');
+  const wt = document.getElementById('pcWeatherTire');
+  if(wt) wt.innerHTML = '<div class="f26-wnote">Previsão do tempo e pneus aparecem aqui quando a data estiver mais próxima.</div>';
+  const nota = document.getElementById('pcNote');
+  if(nota) nota.textContent = 'Horários em Brasília (UTC-3). Datas do calendário 2027 anunciado em setembro de 2026, sujeito a mudanças. *Horário da corrida estimado; a programação oficial sai algumas semanas antes do evento.';
+
+  startCountdown(alvo);
+  section.style.display = 'block';
+}
+
 /* ===== Inicialização =====
    Ordem: pinta o que já está no cache (instantâneo), depois busca o que falta
    em segundo plano. Nada de bloquear a primeira renderização esperando a API. */
 loadCachedData();
 if(syncedAt) setHeaderFromCache();
+renderFinal2026();
 renderBase();
 syncLiveData();
 
